@@ -56,7 +56,6 @@ SELECT * FROM usuario;
 
 SELECT * FROM musica;
 
-
 -- Mostrar o repertório do nome, instrumento e música
 SELECT nome,
 r.instrumento,
@@ -117,11 +116,49 @@ FROM repertorio
 WHERE fk_usuario = 1
 GROUP BY instrumento;
 
--- SELECT TEMPO PARA APRENDER AS MÚSICAS
-SELECT fk_musica,
+-- VIEW E SELECT TEMPO PARA APRENDER AS MÚSICAS
+CREATE OR REPLACE VIEW vw_tempo_aprender AS
+SELECT r.fk_usuario,
+m.titulo,
+r.instrumento,
+r.data_inserido,
+r.data_atualizacao,
+TIMESTAMPDIFF(DAY, r.data_inserido, r.data_atualizacao) AS dias_para_aprender
+FROM repertorio AS r
+JOIN musica AS m ON m.id = r.fk_musica
+WHERE r.progresso = 3
+AND r.data_inserido <> r.data_atualizacao; -- ignora músicas já cadastradas como "Dominado"
+
+-- SELECT TEMPO PARA APRENDER
+SELECT
+titulo,
+instrumento,
 data_inserido,
 data_atualizacao,
-TIMESTAMPDIFF(HOUR, data_atualizacao, data_inserido) AS tempo_aprender
+dias_para_aprender
+FROM vw_tempo_aprender
+WHERE fk_usuario = 1
+ORDER BY data_inserido;
+
+-- Alterando dados para simulação
+UPDATE repertorio
+SET data_inserido = '2026-10-18 09:58:37'
+WHERE fk_musica = 10
+AND fk_usuario = 1;
+
+-- Gráfico de músicas cadastradas e músicas aprendidas
+SELECT DATE_FORMAT(data_inserido, '%Y-%m-%d') AS dia_inserido,
+DATE_FORMAT(data_atualizacao, '%Y-%m-%d') AS dia_atualizacao,
+progresso
 FROM repertorio
 WHERE fk_usuario = 1
-AND data_inserido <> data_atualizacao; -- Músicas que não acabaram de ser inseridas
+ORDER BY data_inserido;
+
+-- GRÁFICO DE LINHA: MÚSICAS DOMINADAS POR DIA (select usado no graficosModel.buscarProgresso)
+SELECT DATE_FORMAT(data_atualizacao, '%Y-%m-%d') AS dia,
+COUNT(id) AS qtd_dominadas
+FROM repertorio
+WHERE fk_usuario = 1
+AND progresso = 3
+GROUP BY dia
+ORDER BY dia;

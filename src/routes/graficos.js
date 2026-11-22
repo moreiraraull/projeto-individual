@@ -7,8 +7,8 @@ router.get("/instrumentos/:idUsuario", function (req, res) {
     medidaController.buscarInstrumentos(req, res);
 });
 
-router.get("/tempo-real/:idAquario", function (req, res) {
-    medidaController.buscarMedidasEmTempoReal(req, res);
+router.get("/progresso/:idUsuario", function (req, res) {
+    medidaController.buscarProgresso(req, res);
 })
 
 module.exports = router;

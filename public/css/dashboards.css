@@ -186,6 +186,18 @@ body {
   width: 300px;
 }
 
+/* Gráfico de linha: mesmo estilo de card das KPIs e alinhado com elas */
+/* altura fixa para o canvas não sumir/crescer sem parar */
+#grafico-progresso {
+  width: 85%;
+  height: 350px;
+  margin: 20px auto 80px auto;
+  padding: 25px 20px;
+  background-color: #1A1A1A;
+  border: 2px solid var(--cor-detalhe);
+  border-radius: 12px;
+}
+
 .area-parametros-alerta {
   /* border: 2px solid pink; */
   display: flex;

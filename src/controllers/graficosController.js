@@ -20,13 +20,13 @@ function buscarInstrumentos(req, res) {
 }
 
 
-function buscarMedidasEmTempoReal(req, res) {
+function buscarProgresso(req, res) {
 
     var idUsuario = req.params.idUsuario;
 
-    console.log(`Recuperando medidas em tempo real`);
+    console.log(`Recuperando progresso do usuário`);
 
-    medidaModel.buscarMedidasEmTempoReal(idUsuario).then(function (resultado) {
+    medidaModel.buscarProgresso(idUsuario).then(function (resultado) {
         if (resultado.length > 0) {
             res.status(200).json(resultado);
         } else {
@@ -41,6 +41,6 @@ function buscarMedidasEmTempoReal(req, res) {
 
 module.exports = {
     buscarInstrumentos,
-    buscarMedidasEmTempoReal
+    buscarProgresso
 
 }

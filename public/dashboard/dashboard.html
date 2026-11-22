@@ -68,8 +68,9 @@
             <div id="alerta">
             </div>
 
-            <h1 class="titulo-dash">Seu progresso:</h1>
+            <h1 class="titulo-dash">Seu progresso em músicas:</h1>
             <div class="kpis">
+                <!-- KPIs -->
                 <div class="card-kpi kpi1">
                     <h3>Para Aprender</h3>
                     <span id="kpi_aprender">...</span>
@@ -88,6 +89,7 @@
 
             <div class="btns-dash" id="btnAquario">
             </div>
+            <!-- gráfico de instrumentos -->
             <h1 class="titulo-dash">Seus instrumentos mais tocados:</h1>
             <div id="graficos">
                 <div id="grafico-instrumentos">
@@ -97,6 +99,12 @@
                     </div>
                     <div id="legenda-instrumentos"></div>
                 </div>
+            </div>
+
+            <!-- gráfico de progresso -->
+            <h1 class="titulo-dash">Sua evolução:</h1>
+            <div id="grafico-progresso">
+                <canvas id="progresso"></canvas>
             </div>
         </div>
     </div>
@@ -200,6 +208,25 @@
             .catch(function (error) {
                 console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
             });
+        // Gráfico de progresso
+        fetch(`/graficos/progresso/${idUsuario}`, { cache: 'no-store' }).then(function (response) {
+            // 204 ainda não dominou nenhuma música 
+            if (response.status == 204) {
+                console.log('Usuário ainda não dominou nenhuma música');
+            } else if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+                    plotarGraficoProgresso(resposta);
+
+                });
+            } else {
+                console.error('Erro na API do gráfico de progresso');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
     }
 
     // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
@@ -207,7 +234,7 @@
     // A função *plotarGrafico* também invoca a função *atualizarGrafico*
     function plotarGrafico(resposta, idUsuario) {
 
-        console.log('iniciando plotagem do gráfico...');
+        console.log('iniciando plotagem do gráfico de instrumentos...');
 
         // Criando estrutura para plotar gráfico - labels
         let labels = [];
@@ -262,66 +289,112 @@
             document.getElementById(`instrumentos`),
             config
         );
-
-        // setTimeout(() => atualizarGrafico(idUsuario, dados, myChart), 2000);
     }
 
+    // Esta função *plotarGraficoProgresso* monta o gráfico de linha
+    // com o total de músicas dominadas, acumulado dia após dia
+    function plotarGraficoProgresso(resposta) {
 
-    // Esta função *atualizarGrafico* atualiza o gráfico que foi renderizado na página,
-    // buscando a última medida inserida em tabela contendo as capturas, 
+        console.log('iniciando plotagem do gráfico de progresso...');
 
-    //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
-    //     Para ajustar o "select", ajuste o comando sql em src/models
-    // function atualizarGrafico(idUsuario, dados, myChart) {
+        // Eixo X - datas
+        let labels = [];
 
+        // Eixo Y - músicas 
+        let dados = {
+            labels: labels,
+            datasets: [{
+                label: 'Músicas dominadas',
+                data: [],
+                borderColor: '#D62872',                  // cor da linha
+                backgroundColor: 'rgba(214, 40, 114, 0.15)', // área embaixo da linha (#D62872 transparente)
+                fill: true,                              // pinta a área embaixo da linha
+                borderWidth: 3,                          
+                pointRadius: 6,                          
+                pointBackgroundColor: '#D62872',
+                pointBorderColor: '#121212',             // contorno escuro que separa o ponto da linha
+                pointHoverRadius: 8,                     // ponto cresce com o hover
+                tension: 0                               // garante que sempre serão números inteiros
+            }]
+        };
 
+        // Soma as músicas dominadas dia após dia
+        var acumulado = 0;
 
-    //     fetch(`/medidas/tempo-real/${idUsuario}`, { cache: 'no-store' }).then(function (response) {
-    //         if (response.ok) {
-    //             response.json().then(function (novoRegistro) {
+        for (var i = 0; i < resposta.length; i++) {
+            var registro = resposta[i];
 
-    //                 obterdados(idUsuario);
-    //                 // alertar(novoRegistro, idUsuario);
-    //                 console.log(`Dados recebidos: ${JSON.stringify(novoRegistro)}`);
-    //                 console.log(`Dados atuais do gráfico:`);
-    //                 console.log(dados);
+            acumulado = acumulado + registro.qtd_dominadas;
 
-    //                 let avisoCaptura = document.getElementById(`avisoCaptura${idUsuario}`)
-    //                 avisoCaptura.innerHTML = ""
+            // converte em substring de dia e mês
+            var diaFormatado = registro.dia.substring(8, 10) + '/' + registro.dia.substring(5, 7);
 
+            labels.push(diaFormatado);
+            dados.datasets[0].data.push(acumulado);
+        }
 
-    //                 if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
-    //                     console.log("---------------------------------------------------------------")
-    //                     console.log("Como não há dados novos para captura, o gráfico não atualizará.")
-    //                     avisoCaptura.innerHTML = "<i class='fa-solid fa-triangle-exclamation'></i> Foi trazido o dado mais atual capturado pelo sensor. <br> Como não há dados novos a exibir, o gráfico não atualizará."
-    //                     console.log("Horário do novo dado capturado:")
-    //                     console.log(novoRegistro[0].momento_grafico)
-    //                     console.log("Horário do último dado capturado:")
-    //                     console.log(dados.labels[dados.labels.length - 1])
-    //                     console.log("---------------------------------------------------------------")
-    //                 } else {
-    //                     // tirando e colocando valores no gráfico
-    //                     dados.labels.shift(); // apagar o primeiro
-    //                     dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
+        console.log('Labels do gráfico de progresso:');
+        console.log(labels);
+        console.log('Valores acumulados:');
+        console.log(dados.datasets[0].data);
 
-    //                     dados.datasets[0].data.shift();  // apagar o primeiro de temperatura
-    //                     dados.datasets[0].data.push(novoRegistro[0].temperatura); // incluir uma nova medida de temperatura
+        // estrutura di gráfico
+        const config = {
+            type: 'line',
+            data: dados,
+            options: {
+                maintainAspectRatio: false, // o gráfico ocupa a altura definida no CSS
 
-    //                     myChart.update();
-    //                 }
+                // a caixa de tooltip aparece só de passar o mouse perto do ponto
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
 
-    //                 // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-    //                 proximaAtualizacao = setTimeout(() => atualizarGrafico(idUsuario, dados, myChart), 200000);
-    //             });
-    //         } else {
-    //             console.error('Nenhum dado encontrado ou erro na API');
-    //             // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-    //             proximaAtualizacao = setTimeout(() => atualizarGrafico(idUsuario, dados, myChart), 2000);
-    //         }
-    //     })
-    //         .catch(function (error) {
-    //             console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-    //         });
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    // Caixinha que aparece ao passar o mouse
+                    tooltip: {
+                        backgroundColor: '#121212',
+                        borderColor: '#8F275E',
+                        borderWidth: 2,
+                        padding: 12,
+                        titleFont: { family: 'Barlow', size: 14 },
+                        bodyFont: { family: 'Barlow', size: 14 }
+                    }
+                },
 
-    // }
+                scales: {
+                    x: {
+                        offset: true,              // afasta o primeiro e o último ponto das bordas
+                        ticks: { color: '#A0A0A0', font: { family: 'Barlow', size: 14 } },
+                        grid: { color: '#2A2A2A' }
+                    },
+                    y: {
+                        beginAtZero: true,         // eixo começa no zero
+                        ticks: {
+                            stepSize: 1,           // conta músicas inteiras
+                            color: '#A0A0A0',
+                            font: { family: 'Barlow', size: 14 }
+                        },
+                        grid: { color: '#2A2A2A' },
+                        title: {
+                            display: true,
+                            text: 'Músicas dominadas',
+                            color: '#F5F5F5',
+                            font: { family: 'Barlow', size: 14 }
+                        }
+                    }
+                }
+            }
+        };
+
+        // Adicionando gráfico criado em div na tela
+        new Chart(
+            document.getElementById('progresso'),
+            config
+        );
+    }
 </script>

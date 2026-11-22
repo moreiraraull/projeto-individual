@@ -13,14 +13,16 @@ function buscarInstrumentos(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
-function buscarMedidasEmTempoReal(idAquario) {
+function buscarProgresso(idUsuario) {
 
-    var instrucaoSql = `SELECT 
-                        temperatura,
-                        DATE_FORMAT(momento,'%H:%i:%s') as momento_grafico, 
-                        fk_aquario 
-                        FROM medida WHERE fk_aquario = ${idAquario} 
-                    ORDER BY id DESC LIMIT 1`;
+    // Quantas músicas o usuário dominou em cada dia
+    var instrucaoSql = `SELECT DATE_FORMAT(data_atualizacao, '%Y-%m-%d') AS dia,
+                        COUNT(id) AS qtd_dominadas
+                        FROM repertorio
+                        WHERE fk_usuario = ${idUsuario}
+                        AND progresso = 3
+                        GROUP BY dia
+                        ORDER BY dia;`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -28,5 +30,5 @@ function buscarMedidasEmTempoReal(idAquario) {
 
 module.exports = {
     buscarInstrumentos,
-    buscarMedidasEmTempoReal
+    buscarProgresso
 }
