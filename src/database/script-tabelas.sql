@@ -162,3 +162,11 @@ WHERE fk_usuario = 1
 AND progresso = 3
 GROUP BY dia
 ORDER BY dia;
+
+-- KPI total de músicas
+SELECT
+COUNT(fk_musica) AS total_musicas
+FROM repertorio
+WHERE fk_usuario = 1;
+
+-- 
