@@ -36,38 +36,44 @@
       </div>
     </div>
 
-  <div class="login img_cadastro">
-    <div class="alerta_erro">
-      <div class="card_erro" id="cardErro">
-        <span id="mensagem_erro"></span>
-      </div>
-    </div>
+  <div class="login img_cadastro autenticacao">
     <div class="container">
       <div class="card card-cadastro">
-        <h2>Bem-vindo!</h2>
-        <div class="formulario">
-          <div class="campo">
-            <span>Nome:</span>
-            <input id="nome_input" type="text" placeholder="Seu nome" />
-          </div>
-          <div class="campo">
-            <span>E-mail:</span>
-            <input id="email_input" type="text" placeholder="meuemail@provedor.com" />
-          </div>
-          <div class="campo">
-            <span>Senha:</span>
-            <input id="senha_input" type="password" placeholder="******" />
-          </div>
-          <div class="campo">
-            <span>Confirmação da Senha:</span>
-            <input id="confirmacao_senha_input" type="password" placeholder="******" />
-          </div>
-          <button class="botao" onclick="cadastrar()">Cadastrar</button>
+        <div class="autenticacao-introducao">
+          <h2>Crie sua conta</h2>
+          <p>Organize as músicas que você quer aprender.</p>
         </div>
-        <div id="div_aguardar" class="loading-div">
-          <img src="./assets/circle-loading.gif" id="loading-gif" />
-        </div>
+        <form class="formulario" onsubmit="return cadastrar()">
+          <div class="campo">
+            <label for="nome_input">Nome</label>
+            <input id="nome_input" name="nome" type="text" placeholder="Seu nome"
+              autocomplete="name" aria-required="true" />
+          </div>
+          <div class="campo">
+            <label for="email_input">E-mail</label>
+            <input id="email_input" name="email" type="email" placeholder="seuemail@exemplo.com"
+              autocomplete="email" aria-required="true" />
+          </div>
+          <div class="campo">
+            <label for="senha_input">Senha</label>
+            <input id="senha_input" name="senha" type="password" placeholder="Crie sua senha"
+              autocomplete="new-password" aria-required="true" />
+          </div>
+          <div class="campo">
+            <label for="confirmacao_senha_input">Confirme sua senha</label>
+            <input id="confirmacao_senha_input" name="confirmacaoSenha" type="password" placeholder="Repita sua senha"
+              autocomplete="new-password" aria-required="true" />
+          </div>
+          <div class="card_erro" id="cardErro" role="status" aria-live="polite">
+            <span id="mensagem_erro"></span>
+          </div>
+          <button class="botao" id="btn_cadastrar" type="submit">Cadastrar</button>
+          <div id="div_aguardar" class="loading-div">
+            <img src="./assets/circle-loading.gif" id="loading-gif" alt="Carregando" />
+          </div>
+        </form>
 
+        <p class="autenticacao-alternativa">Já tem uma conta? <a href="login.html">Entrar</a></p>
         <div id="div_erros_login"></div>
       </div>
     </div>
@@ -87,12 +93,16 @@
 <script>
 
   function cadastrar() {
+    if (btn_cadastrar.disabled) {
+      return false;
+    }
 
     // Definições de variáveis para os inputs
     var nomeVar = nome_input.value;
     var emailVar = email_input.value;
     var senhaVar = senha_input.value;
     var confirmacaoSenhaVar = confirmacao_senha_input.value;
+    sumirMensagem();
 
     // Verificando se há algum campo em branco
     if (
@@ -103,13 +113,20 @@
     ) {
       cardErro.style.display = "block";
       mensagem_erro.innerHTML =
-        "(Mensagem de erro para todos os campos em branco)";
+        "Preencha todos os campos para criar sua conta.";
 
-      finalizarAguardar();
       return false;
-    } else {
-      setInterval(sumirMensagem, 5000);
     }
+
+    if (senhaVar != confirmacaoSenhaVar) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "As senhas não coincidem. Confira a confirmação da senha.";
+      return false;
+    }
+
+    aguardar();
+    btn_cadastrar.disabled = true;
+    btn_cadastrar.innerHTML = "Cadastrando...";
 
     // Enviando o valor dos inputs
     fetch("/usuarios/cadastrar", {
@@ -138,13 +155,18 @@
 
           limparFormulario();
           finalizarAguardar();
+          btn_cadastrar.innerHTML = "Cadastro realizado!";
         } else {
           throw "Houve um erro ao tentar realizar o cadastro!";
         }
       })
       .catch(function (resposta) {
         console.log(`#ERRO: ${resposta}`);
+        cardErro.style.display = "block";
+        mensagem_erro.innerHTML = "Não foi possível criar sua conta. Tente novamente em instantes.";
         finalizarAguardar();
+        btn_cadastrar.disabled = false;
+        btn_cadastrar.innerHTML = "Cadastrar";
       });
 
     return false;

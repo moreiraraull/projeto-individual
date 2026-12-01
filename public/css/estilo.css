@@ -12,6 +12,9 @@ body {
   --cor-secundaria: #F5F5F5;
   --cor-terciaria: #121212;
   --cor-detalhe: #8F275E;
+  --cor-superficie: #1A1A1A;
+  --cor-texto-secundario: #A0A0A0;
+  --cor-destaque: #F25C9C;
   --tamanho-header: 80px;
   --tamanho-banner: calc(90vh - var(--tamanho-header) - var(--tamanho-footer) - 2px);
   --tamanho-login: calc(100vh - var(--tamanho-header) - var(--tamanho-footer) - 2px);
@@ -201,7 +204,7 @@ body {
   padding: 30px 0;
 }
 
-/* Card de música: mesmo padrão visual dos cards da página cards.html */
+/* Card de música */
 .musica {
   position: relative; /* para o hover poder mover para cima */
   top: 0;
@@ -358,6 +361,139 @@ body {
 .loading-div img {
   height: 50px;
   width: 50px;
+}
+
+/* Login e cadastro: estilos limitados aos formulários de autenticação. */
+.autenticacao {
+  /* Considera a altura de 150px utilizada pelo rodapé compartilhado. */
+  --tamanho-footer: 150px;
+  height: auto;
+  min-height: calc(100vh - var(--tamanho-header) - var(--tamanho-footer) - 2px);
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+  box-sizing: border-box;
+}
+
+.autenticacao .container {
+  width: 90%;
+  height: auto;
+}
+
+.autenticacao .card {
+  flex: 0 1 480px;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: 32px 24px;
+  gap: 24px;
+  opacity: 1;
+  border: 2px solid var(--cor-detalhe);
+  border-radius: 12px;
+  background-color: var(--cor-terciaria);
+}
+
+.autenticacao-introducao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.autenticacao .card h2 {
+  font-size: 2rem;
+}
+
+.autenticacao-introducao p,
+.autenticacao-alternativa {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cor-texto-secundario);
+}
+
+.autenticacao .formulario {
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.autenticacao .campo {
+  padding: 0;
+  gap: 8px;
+}
+
+.autenticacao label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.autenticacao .formulario input {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: 'Barlow', sans-serif;
+  background-color: var(--cor-superficie);
+  color: var(--cor-secundaria);
+  text-align: left;
+}
+
+.autenticacao .botao {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.autenticacao .botao:hover {
+  background-color: var(--cor-detalhe);
+}
+
+.autenticacao-alternativa {
+  text-align: center;
+}
+
+.autenticacao-alternativa a {
+  color: var(--cor-destaque);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.autenticacao-alternativa a:hover {
+  color: var(--cor-secundaria);
+}
+
+.autenticacao .card_erro {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  border: 2px solid var(--cor-detalhe);
+  border-radius: 8px;
+  background-color: var(--cor-superficie);
+  color: var(--cor-secundaria);
+}
+
+.autenticacao .card_erro #mensagem_erro {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.autenticacao .loading-div {
+  width: 32px;
+  margin: 0 auto;
+}
+
+.autenticacao .loading-div img {
+  width: 32px;
+  height: 32px;
 }
 
 /* ALERTA */

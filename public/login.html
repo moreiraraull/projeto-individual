@@ -39,31 +39,34 @@
       </div>
     </div>
 
-    <div class="login img_login">
-        <div class="alerta_erro">
-            <div class="card_erro" id="cardErro">
-                <span id="mensagem_erro"></span>
-            </div>
-        </div>
+    <div class="login img_login autenticacao">
         <div class="container">
             <div class="card card-login">
-                <h2 class="titulo_formulario">Login</h2>
-                <div class="formulario">
+                <div class="autenticacao-introducao">
+                    <h2 class="titulo_formulario">Bem-vindo de volta!</h2>
+                    <p>Entre para acompanhar seu repertório e sua evolução.</p>
+                </div>
+                <form class="formulario" onsubmit="return entrar()">
                     <div class="campo">
-                        <span>E-mail:</span>
-                        <input id="email_input" type="text" placeholder="Login">
+                        <label for="email_input">E-mail</label>
+                        <input id="email_input" name="email" type="email" placeholder="seuemail@exemplo.com"
+                            autocomplete="username" aria-required="true">
                     </div>
                     <div class="campo">
-                        <span>Senha:</span>
-                        <input id="senha_input" type="password" placeholder="******">
+                        <label for="senha_input">Senha</label>
+                        <input id="senha_input" name="senha" type="password" placeholder="Digite sua senha"
+                            autocomplete="current-password" aria-required="true">
                     </div>
-                    <button class="botao" onclick="entrar()">Entrar</button>
-                </div>
+                    <div class="card_erro" id="cardErro" role="status" aria-live="polite">
+                        <span id="mensagem_erro"></span>
+                    </div>
+                    <button class="botao" id="btn_entrar" type="submit">Entrar</button>
+                    <div id="div_aguardar" class="loading-div">
+                        <img src="./assets/circle-loading.gif" id="loading-gif" alt="Carregando">
+                    </div>
+                </form>
 
-                <div id="div_aguardar" class="loading-div">
-                    <img src="./assets/circle-loading.gif" id="loading-gif">
-                </div>
-
+                <p class="autenticacao-alternativa">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
                 <div id="div_erros_login"></div>
             </div>
         </div>
@@ -85,23 +88,23 @@
 
 
     function entrar() {
-        aguardar();
+        if (btn_entrar.disabled) {
+            return false;
+        }
 
         var emailVar = email_input.value;
         var senhaVar = senha_input.value;
+        sumirMensagem();
 
         if (emailVar == "" || senhaVar == "") {
-            cardErro.style.display = "block"
-            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
-            finalizarAguardar();
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML = "Preencha seu e-mail e sua senha.";
             return false;
         }
-        else {
-            setInterval(sumirMensagem, 5000)
-        }
 
-        console.log("FORM LOGIN: ", emailVar);
-        console.log("FORM SENHA: ", senhaVar);
+        aguardar();
+        btn_entrar.disabled = true;
+        btn_entrar.innerHTML = "Entrando...";
 
         fetch("/usuarios/autenticar", {
             method: "POST",
@@ -113,18 +116,12 @@
                 senhaServer: senhaVar
             })
         }).then(function (resposta) {
-            console.log("ESTOU NO THEN DO entrar()!")
-
             if (resposta.ok) {
-                console.log(resposta);
-
-                resposta.json().then(json => {
-                    console.log(json);
-                    console.log(JSON.stringify(json));
+                return resposta.json().then(json => {
                     sessionStorage.EMAIL_USUARIO = json.email;
                     sessionStorage.NOME_USUARIO = json.nome;
                     sessionStorage.ID_USUARIO = json.id;
-                    sessionStorage.REPERTORIO = JSON.stringify(json.repertorio || [])
+                    sessionStorage.REPERTORIO = JSON.stringify(json.repertorio || []);
 
                     setTimeout(function () {
                         window.location = "./dashboard/cards.html";
@@ -134,23 +131,33 @@
 
             } else {
 
-                console.log("Houve um erro ao tentar realizar o login!");
-
-                resposta.text().then(texto => {
-                    console.error(texto);
-                    finalizarAguardar(texto);
-                });
+                cardErro.style.display = "block";
+                if (resposta.status == 403) {
+                    mensagem_erro.innerHTML = "E-mail ou senha inválidos. Confira os dados e tente novamente.";
+                } else {
+                    mensagem_erro.innerHTML = "Não foi possível entrar. Tente novamente em instantes.";
+                }
+                finalizarEntrada();
             }
 
         }).catch(function (erro) {
             console.log(erro);
-        })
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML = "Não foi possível conectar. Tente novamente em instantes.";
+            finalizarEntrada();
+        });
 
         return false;
     }
 
     function sumirMensagem() {
-        cardErro.style.display = "none"
+        cardErro.style.display = "none";
+    }
+
+    function finalizarEntrada() {
+        finalizarAguardar();
+        btn_entrar.disabled = false;
+        btn_entrar.innerHTML = "Entrar";
     }
 
 </script>
