@@ -7,6 +7,10 @@
   --cor-secundaria: #F5F5F5;
   --cor-terciaria: #121212;
   --cor-detalhe: #8F275E;
+  --cor-superficie: #1A1A1A;
+  --cor-borda: #2A2A2A;
+  --cor-texto-secundario: #A0A0A0;
+  --cor-destaque: #F25C9C;
 }
 
 body {
@@ -570,4 +574,240 @@ canvas {
   display: flex;
     align-items: center;
     gap: 10px;
+}
+
+/* Pesquisa: reutiliza os tons, bordas e Flexbox dos cards da dashboard. */
+.pagina-pesquisa .janela {
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+
+/* A navegação passa para cima quando não há espaço para as duas colunas. */
+.pagina-pesquisa .header-left {
+  position: relative;
+  flex: 1 1 220px;
+  width: 100%;
+  height: auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  gap: 24px;
+  background-color: var(--cor-superficie);
+}
+
+.pagina-pesquisa .header-left h1 {
+  margin: 0;
+}
+
+.pagina-pesquisa .btn-nav,
+.pagina-pesquisa .btn-nav-white {
+  width: 100%;
+  height: auto;
+  padding: 14px;
+  gap: 10px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.pagina-pesquisa .profile {
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+.pagina-pesquisa .dash-right {
+  flex: 4 1 620px;
+  width: 100%;
+  height: auto;
+  left: 0;
+  color: var(--cor-secundaria);
+}
+
+.pagina-pesquisa .pesquisa-container {
+  width: 90%;
+  margin: 40px auto;
+}
+
+.pagina-pesquisa .pesquisa-cabecalho {
+  margin-bottom: 24px;
+}
+
+.pagina-pesquisa .pesquisa-voltar {
+  color: var(--cor-destaque);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pagina-pesquisa .pesquisa-voltar:hover {
+  color: var(--cor-secundaria);
+}
+
+.pagina-pesquisa h1 {
+  font-size: 2rem;
+  margin: 16px 0 8px;
+}
+
+.pagina-pesquisa .pesquisa-cabecalho p,
+.pagina-pesquisa .pesquisa-ajuda {
+  color: var(--cor-texto-secundario);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pagina-pesquisa #form_postagem,
+.pagina-pesquisa .pesquisa-painel,
+.pagina-pesquisa .pesquisa-campo,
+.pagina-pesquisa .pesquisa-selecionada,
+.pagina-pesquisa .pesquisa-resultados,
+.pagina-pesquisa .pesquisa-resultado-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pagina-pesquisa #form_postagem {
+  gap: 24px;
+}
+
+.pagina-pesquisa .pesquisa-painel {
+  background-color: var(--cor-superficie);
+  border: 2px solid var(--cor-detalhe);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.pagina-pesquisa h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.pagina-pesquisa label {
+  font-weight: 600;
+}
+
+.pagina-pesquisa .pesquisa-busca,
+.pagina-pesquisa .pesquisa-campos,
+.pagina-pesquisa .pesquisa-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pagina-pesquisa #ipt_busca,
+.pagina-pesquisa select {
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 10px 12px;
+  margin: 0;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 8px;
+  background-color: var(--cor-terciaria);
+  color: var(--cor-secundaria);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.pagina-pesquisa #ipt_busca {
+  flex: 1 1 220px;
+}
+
+.pagina-pesquisa select {
+  cursor: pointer;
+}
+
+.pagina-pesquisa select option {
+  background-color: var(--cor-terciaria);
+  color: var(--cor-secundaria);
+}
+
+.pagina-pesquisa .pesquisa-campo {
+  flex: 1 1 220px;
+}
+
+.pagina-pesquisa .pesquisa-botao {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 24px;
+  min-height: 48px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-secundaria);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagina-pesquisa .pesquisa-botao:hover {
+  background-color: var(--cor-detalhe);
+}
+
+.pagina-pesquisa .pesquisa-resultados {
+  margin-top: 8px;
+}
+
+.pagina-pesquisa .pesquisa-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-terciaria);
+  color: var(--cor-secundaria);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagina-pesquisa .pesquisa-resultado:hover,
+.pagina-pesquisa .pesquisa-resultado-selecionado {
+  border: 2px solid var(--cor-destaque);
+  background-color: var(--cor-superficie);
+}
+
+.pagina-pesquisa .pesquisa-resultado img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.pagina-pesquisa .pesquisa-resultado-info {
+  flex: 1 1 180px;
+  gap: 4px;
+  overflow: auto;
+  line-height: 1.4;
+}
+
+.pagina-pesquisa .pesquisa-resultado small {
+  color: var(--cor-texto-secundario);
+  font-size: 0.95rem;
+}
+
+.pagina-pesquisa .pesquisa-selecionada {
+  padding: 16px;
+  border: 1px solid var(--cor-detalhe);
+  border-radius: 8px;
+  background-color: var(--cor-terciaria);
+  line-height: 1.5;
+}
+
+.pagina-pesquisa .pesquisa-selecionada strong {
+  color: var(--cor-destaque);
+}
+
+.pagina-pesquisa .pesquisa-acoes {
+  justify-content: flex-end;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 16px;
 }

@@ -19,7 +19,7 @@
         rel="stylesheet">
 </head>
 
-<body onload="validarSessao()" style="background-color: #161618;">
+<body onload="validarSessao()" class="pagina-pesquisa">
 
     <div class="janela">
 
@@ -28,10 +28,10 @@
 
             <h1>Dashboard:</h1>
 
-            <div class="btn-nav">
-                <img src="../assets/icon/musicas.svg" class="icon">
+            <a href="./cards.html" class="btn-nav">
+                <img src="../assets/icon/musicas.svg" class="icon" alt="">
                 <h3>Músicas Cadastradas</h3>
-            </div>
+            </a>
 
             
                 <a href="./dashboard.html" class="btn-nav-white">
@@ -54,54 +54,70 @@
 
         </div>
 
-        <div class="dash-right">
-            <div class="avisos">
-                <div id="alerta">
-                </div>
-                <div class="container">
+        <main class="dash-right">
+            <div id="alerta"></div>
+            <div class="pesquisa-container">
+                <div class="pesquisa-cabecalho">
+                    <a href="./cards.html" class="pesquisa-voltar">&larr; Voltar para minhas músicas</a>
                     <h1>Cadastrar nova música</h1>
-                    <div class="div-form">
-                        <form id="form_postagem">
-                            <div class="container-busca">
-                                <label for="ipt_busca">
-                                    Insira o nome da música:
-                                    <br>
-                                    <input name="ipt_busca" id="ipt_busca" maxlength="100" type="text">
-                                </label>
-                                <button onclick="buscarMusica()" type="button">Buscar</button>
-                                <div id="div_resultados"></div>
-                            </div>
-                            <br>
-                            <br>
-                            <!-- Os inputs exibem os dados da música para o usuário -->
+                    <p>Encontre sua próxima música e acompanhe seu aprendizado.</p>
+                </div>
+                <form id="form_postagem" onsubmit="buscarMusica(); return false;">
+                    <section class="pesquisa-painel" aria-labelledby="titulo_busca">
+                        <h2 id="titulo_busca">1. Encontre sua música</h2>
+                        <p class="pesquisa-ajuda" id="ajuda_busca">Pesquise pelo nome e selecione um dos resultados abaixo.</p>
+                        <label for="ipt_busca">Nome da música</label>
+                        <div class="pesquisa-busca">
+                            <input name="ipt_busca" id="ipt_busca" maxlength="100" type="text"
+                                placeholder="Ex.: Sweet Child O' Mine" aria-describedby="ajuda_busca">
+                            <button type="submit" class="pesquisa-botao">Buscar</button>
+                        </div>
+                        <div id="div_resultados" class="pesquisa-resultados" aria-live="polite">
+                            <p class="pesquisa-ajuda">Os resultados da sua busca aparecerão aqui.</p>
+                        </div>
+                    </section>
+
+                    <section class="pesquisa-painel" aria-labelledby="titulo_aprendizado">
+                        <h2 id="titulo_aprendizado">2. Planeje seu aprendizado</h2>
+                        <!-- Guardam os dados da música selecionada para o cadastro. -->
                         <input hidden type="text" id="ipt_id_spotify" disabled >
                         <input hidden type="text" id="ipt_titulo_musica" disabled >
                         <input hidden type="text" id="ipt_artista_musica" disabled >
                         <input hidden type="text" id="ipt_capa_musica" disabled >
                         <input hidden type="text" id="ipt_nome_album" disabled >
 
-                        <label style="color: #F5F5F5;">Música selecionada: <span id="span_musica_selecionada" style="color: #D62872;">Nenhuma</span></label>
-                        <br><br>
-                        <label for="slct_instrumento">Selecione em qual instrumento você vai aprender a música</label>
-                            <select name="slct_instrumento" id="slct_instrumento">
-                                <option>Guitarra</option>
-                                <option>Baixo</option>
-                                <option>Violão</option>
-                                <option>Piano</option>
-                                <option>Canto</option>
-                            </select> <br>
-                            <label for="slct_progresso">Selecione qual seu nível de progresso com a música</label>
-                            <select name="slct_progresso" id="slct_progresso">
-                                <option value="1">Ainda não sei</option>
-                                <option value="2">Estou aprendendo</option>
-                                <option value="3">Já sei tocar</option>
-                            </select> <br>
-                            <button onclick="cadastrar()" type="button">Cadastrar</button>
-                        </form>
-                    </div>
-                </div>
+                        <div class="pesquisa-selecionada" aria-live="polite">
+                            <span>Música selecionada</span>
+                            <strong id="span_musica_selecionada">Nenhuma música selecionada. Escolha um resultado da busca.</strong>
+                        </div>
+                        <div class="pesquisa-campos">
+                            <div class="pesquisa-campo">
+                                <label for="slct_instrumento">Instrumento</label>
+                                <select name="slct_instrumento" id="slct_instrumento">
+                                    <option>Guitarra</option>
+                                    <option>Baixo</option>
+                                    <option>Violão</option>
+                                    <option>Piano</option>
+                                    <option>Canto</option>
+                                </select>
+                            </div>
+                            <div class="pesquisa-campo">
+                                <label for="slct_progresso">Seu progresso atual</label>
+                                <select name="slct_progresso" id="slct_progresso">
+                                    <option value="1">Ainda não sei</option>
+                                    <option value="2">Estou aprendendo</option>
+                                    <option value="3">Já sei tocar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="pesquisa-ajuda">Você poderá atualizar seu progresso na página de músicas cadastradas.</p>
+                        <div class="pesquisa-acoes">
+                            <button onclick="cadastrar()" type="button" class="pesquisa-botao">Cadastrar música</button>
+                        </div>
+                    </section>
+                </form>
             </div>
-        </div>
+        </main>
     </div>
 
 
@@ -128,7 +144,8 @@
         var div_resultados = document.getElementById("div_resultados");
         
         if (termo == "") {
-            alert("Digite o nome de uma música!");
+            div_resultados.innerHTML = '<p class="pesquisa-ajuda">Digite o nome de uma música para buscar.</p>';
+            return;
         }
 
         div_resultados.innerHTML = "Procurando músicas...";
@@ -139,10 +156,14 @@
             body: JSON.stringify({ termo: termo }) // Envia a busca do input no corpo da requisição
         }).then(function (resposta) {
             if (resposta.ok) {
-                resposta.json().then(function (dados) {
+                return resposta.json().then(function (dados) {
                     div_resultados.innerHTML = ""; 
                     var musicas = dados.tracks.items;
                     listaMusicas = musicas; // salva a lista para usar quando o usuário clicar em uma música
+
+                    if (musicas.length == 0) {
+                        div_resultados.innerHTML = '<p class="pesquisa-ajuda">Nenhuma música encontrada. Tente outro nome.</p>';
+                    }
 
                     // enquanto houver músicas, vai preenchendo os cards
                     for (var i = 0; i < musicas.length; i++) {
@@ -151,19 +172,23 @@
                         // Se passasse o nome, músicas com apóstrofo (ex: Don't Stop Me Now) quebrariam o código,
                         // porque o ' do nome fecharia o texto antes da hora.
                         div_resultados.innerHTML += `
-                            <div onclick="selecionarMusica(${i})"
-                                 style="border-bottom: 1px solid #333; padding: 10px 0; cursor: pointer; display: flex; gap: 10px;">
-                                <img src="${musica.album.images[0].url}" width="50">
-                                <div>
-                                    <strong>${musica.name}</strong><br>
-                                    <small>${musica.artists[0].name}</small> <br>
+                            <button type="button" id="resultado_${i}" class="pesquisa-resultado"
+                                onclick="selecionarMusica(${i})" aria-pressed="false">
+                                <img src="${musica.album.images[0].url}" alt="" width="64" height="64">
+                                <span class="pesquisa-resultado-info">
+                                    <strong>${musica.name}</strong>
+                                    <small>${musica.artists[0].name}</small>
                                     <small>${musica.album.name}</small>
-                                </div>
-                            </div>
+                                </span>
+                            </button>
                         `;
                     }
                 });
+            } else {
+                throw "Erro ao buscar músicas";
             }
+        }).catch(function () {
+            div_resultados.innerHTML = '<p class="pesquisa-ajuda">Não foi possível buscar as músicas. Tente novamente.</p>';
         });
     }
 
@@ -178,6 +203,16 @@
         document.getElementById("ipt_capa_musica").value = musica.album.images[0].url;
         document.getElementById("ipt_nome_album").value = musica.album.name;
         document.getElementById("span_musica_selecionada").innerHTML = `${musica.name} - ${musica.artists[0].name}`;
+
+        for (var j = 0; j < listaMusicas.length; j++) {
+            var botaoResultado = document.getElementById(`resultado_${j}`);
+            botaoResultado.className = "pesquisa-resultado";
+            botaoResultado.setAttribute("aria-pressed", "false");
+            if (j == i) {
+                botaoResultado.className = "pesquisa-resultado pesquisa-resultado-selecionado";
+                botaoResultado.setAttribute("aria-pressed", "true");
+            }
+        }
     }
 
     function cadastrar() {
