@@ -169,4 +169,4 @@ COUNT(fk_musica) AS total_musicas
 FROM repertorio
 WHERE fk_usuario = 1;
 
--- 
+-- ALTERAÇÃO DE DATAS

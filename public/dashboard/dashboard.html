@@ -87,14 +87,16 @@
                 </div>
             </div>
 
-            <!-- gráfico de progresso -->
-            <h1 class="titulo-dash">Sua evolução:</h1>
             <div class="container-graficos">
-                <div id="grafico-progresso">
-                    <canvas id="progresso"></canvas>
+                <div class="coluna-grafico">
+                    <!-- gráfico de progresso -->
+                    <h1 class="titulo-dash">Sua evolução:</h1>
+                    <div id="grafico-progresso">
+                        <canvas id="progresso"></canvas>
+                    </div>
                 </div>
                 
-                <div id="graficos">
+                <div id="graficos" class="coluna-grafico">
                     <!-- gráfico de instrumentos -->
                     <h1 class="titulo-dash">Seus instrumentos mais tocados:</h1>
                     <div id="grafico-instrumentos">
@@ -283,6 +285,9 @@
         const config = {
             type: 'doughnut',
             data: dados,
+            options: {
+                maintainAspectRatio: false
+            }
         };
 
         // Adicionando gráfico criado em div na tela

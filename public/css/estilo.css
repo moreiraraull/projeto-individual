@@ -172,12 +172,22 @@ body {
 
 .sobre p {
   width: 40.5rem;
+  max-width: 100%;
   font-size: 1.2rem;
   line-height: 1.5; /* Melhora a leitura das linhas */
 }
 
 .sobre img{
-  justify-content: flex-end;
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+}
+
+.sobre .imagem {
+  min-width: 0;
 }
 
 .imagem{
